@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entdecke Deutschland | Almaniya Mədəniyyəti və Səyahət Portalı</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #0A0A0A;      /* Müasir Qara */
+            --gold: #DD0000;         /* Almaniya Bayrağı Qırmızı */
+            --accent: #FFCC00;       /* Almaniya Bayrağı Sarı/Qızılı */
+            --bg-light: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --text-main: #212529;
+            --text-muted: #6C757D;
+            --shadow: 0 15px 35px rgba(0,0,0,0.08);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1467269204594-9661b134dd2b?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #FFF;
+            padding: 0 5%;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            font-weight: 300;
+            color: #E0E0E0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 38px;
+            background: var(--gold);
+            color: #FFF;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            background: #BB0000;
+            transform: translateY(-3px);
+        }
+
+        /* --- QUICK FACTS --- */
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 60px 8%;
+            background: var(--primary);
+            color: #FFF;
+        }
+
+        .fact-card {
+            text-align: center;
+            padding: 20px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .fact-card:last-child {
+            border-right: none;
+        }
+
+        .fact-card i {
+            font-size: 32px;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .fact-card h3 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .fact-card p {
+            font-size: 13px;
+            color: #AAA;
+            text-transform: uppercase;
+        }
+
+        /* --- CULTURE & EXPLORE SECTION --- */
+        .section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 45px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #FFF;
+            border: 1px solid #DDD;
+            padding: 12px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: #FFF;
+            border-color: var(--primary);
+        }
+
+        /* Grid Cards */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card-img {
+            height: 240px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.08);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.7);
+            color: #FFF;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-body h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .card-body p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-btn {
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: #FFF;
+            width: 700px;
+            max-width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            position: relative;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.open .modal-box {
+            transform: translateY(0);
+        }
+
+        .modal-img {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-body h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: rgba(255,255,255,0.8);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--primary);
+            color: #FFF;
+            padding: 80px 8% 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #AAA;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: #FFF;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+            font-size: 12px;
+            color: #777;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 40px; }
+            .facts { grid-template-columns: repeat(2, 1fr); }
+            .fact-card { border-right: none; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="logo">DEUTSCHLAND <span>PORTAL</span></a>
+        <ul class="nav-links">
+            <li><a href="#home">Ana Səhifə</a></li>
+            <li><a href="#explore">Kəşf Et</a></li>
+            <li><a href="#facts">Məlumatlar</a></li>
+            <li><a href="#contact">Əlaqə</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="serif">Almaniyanın Zəngin Tarixi və Mədəniyyətini Keşf Edin</h1>
+            <p>Qədim qəsrlərdən müasir metropolis şəhərlərə, məşhur alman mətbəxindən əsrlərlə formalaşmış unikal ənənələrə qədər hər şey burada.</p>
+            <a href="#explore" class="btn">Səyahətə Başla</a>
+        </div>
+    </section>
+
+    <!-- QUICK FACTS -->
+    <section class="facts" id="facts">
+        <div class="fact-card">
+            <i class="fa-solid fa-city"></i>
+            <h3>Berlin</h3>
+            <p>Paytaxt Mərkəzi</p>
+        </div>
+        <div class="fact-card">
+            <i class="fa-solid fa-users"></i>
+            <h3>84+ Milyon</h3>
+            <p>Əhali Sayı</p>
+        </div>
+        <div class="fact-card">
+            <i class="fa-solid fa-chess-castle"></i>
+            <h3>25,000+</h3>
+            <p>Tarixi Qəsr və Qala</p>
+        </div>
+        <div class="fact-card">
+            <i class="fa-solid fa-utensils"></i>
+            <h3>1,500+</h3>
+            <p>Milli Yemək & Sosis Növü</p>
+        </div>
+    </section>
+
+    <!-- EXPLORE & CATALOG -->
+    <section class="section" id="explore">
+        <div class="section-title">
+            <h2 class="serif">Almaniya Dünyası</h2>
+            <p>Aşağıdakı bölmələrdən birini seçərək maraqlandığınız mövzu haqqında ətraflı öyrənin</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Hamısı</button>
+            <button class="filter-btn" data-filter="food">Milli Yeməklər</button>
+            <button class="filter-btn" data-filter="cities">Şəhərlər</button>
+            <button class="filter-btn" data-filter="culture">Mədəniyyət & Ənənə</button>
+        </div>
+
+        <!-- Grid Container -->
+        <div class="grid-container" id="grid-container">
+            <!-- Dinamik doldurulacaq -->
+        </div>
+    </section>
+
+    <!-- DETAL MODAL -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></div>
+            <img src="" alt="" class="modal-img" id="modal-img">
+            <div class="modal-body">
+                <h3 id="modal-title" class="serif"></h3>
+                <p id="modal-desc"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3 class="logo" style="color: #FFF; margin-bottom: 15px;">GERMANY <span>PORTAL</span></h3>
+                <p style="color: #AAA; font-size: 13px;">Almaniya turları, mədəniyyəti, mətbəxi və tarixi haqqında ən ətraflı azərbaycan dilində bələdçi portalı.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Faydalı Keçidlər</h4>
+                <ul>
+                    <li><a href="#home">Ana Səhifə</a></li>
+                    <li><a href="#explore">Mədəniyyət Kataloqu</a></li>
+                    <li><a href="#facts">Statistikalar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Əlaqə & Dəstək</h4>
+                <ul>
+                    <li><i class="fa-solid fa-envelope"></i> info@germanyportal.az</li>
+                    <li><i class="fa-solid fa-phone"></i> +49 30 1234567</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Berlin, Germany</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Germany Culture & Travel Portal. Built for GitHub Portfolio.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Məlumat Bazası (Yemək, Şəhər, Mədəniyyət)
+        const items = [
+            {
+                id: 1,
+                title: "Bratwurst & Currywurst",
+                category: "food",
+                tag: "Milli Yemək",
+                image: "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "Almaniyanın küçə lezzətlərinin tacı sayılan, xüsusi souslarla təqdim olunan məşhur sosis növləri.",
+                fullDesc: "Bratwurst – ızqarada bişirilmiş ənənəvi alman sosisidir. Currywurst isə xüsusilə Berlin mətbəxinin simvoludur, üzərinə pomidor sousu və koriander/karri ədviyyatı səpilərək fri kartof ilə təqdim olunur."
+            },
+            {
+                id: 2,
+                title: "Neuschwanstein Qəsri",
+                category: "cities",
+                tag: "Görməli Yer",
+                image: "https://images.unsplash.com/photo-1534313314376-a72289b6181e?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "Bavariya alp dağlarında yerləşən, Nağıl Qəsri kimi tanınan məşhur memarlıq abidəsi.",
+                fullDesc: "19-cu əsrdə Kral II Lüdviq tərəfindən tikdirilən bu qəsr Disney şirkətinin məşhur loqotipinə ilham mənbəyi olmuşdur. Hər il milyonlarla turist bu fantastik memarlıq nümunəsini ziyarət edir."
+            },
+            {
+                id: 3,
+                title: "Oktoberfest Festivalı",
+                category: "culture",
+                tag: "Ənənə",
+                image: "https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "Münhen şəhərində keçirilən dünyanın ən böyük xalq və mədəniyyət festivalı.",
+                fullDesc: "Hər il sentyabr-oktyabr aylarında təşkil olunan Oktoberfest festivalında alman milli geyimləri (Lederhosen və Dirndl), ənənəvi musiqilər və unikal mətbəx təamları nümayiş olunur."
+            },
+            {
+                id: 4,
+                title: "Schnitzel (Şnitzel)",
+                category: "food",
+                tag: "Milli Yemək",
+                image: "https://images.unsplash.com/photo-1599921841143-819065a55cc6?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "İncə döyülmüş, un və yumurtaya batırılaraq qızardılmış xırçıldayan ət yeməyi.",
+                fullDesc: "Almaniya və Avstriya mətbəxinin əvəzolunmaz hissəsi olan Schnitzel adətən kartof salatı və ya limon dilimi ilə verilir. Ən məşhur növü Wiener Schnitzel adlanır."
+            },
+            {
+                id: 5,
+                title: "Berlin – Azadlıq və İncəsənət Mərkəzi",
+                category: "cities",
+                tag: "Şəhər",
+                image: "https://images.unsplash.com/photo-1560969184-10fe8719e047?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "Tarixlə müasirliyin qovuşduğu, Brandenburq Qapısı ilə məşhur olan paytaxt.",
+                fullDesc: "Berlin Divarı, muzey adaları və zəngin gecə həyatı ilə tanınan Berlin Avropanın ən dinamik və incəsənətlə zəngin şəhərlərindən biridir."
+            },
+            {
+                id: 6,
+                title: "Pretzel (Brezel)",
+                category: "food",
+                tag: "Milli Yemək",
+                image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "Düyün formasında toxunan, üzərinə iridənəli dəniz duzu səpilən ənənəvi alman çörəyi.",
+                fullDesc: "Brezel Almaniyada səhər yeməklərinin və qəlyanaltıların ayrılmaz hissəsidir. Xarici qıran-qıran, daxili isə yumşaq tərkibə malikdir."
+            }
+        ];
+
+        // DOM Elementləri
+        const gridContainer = document.getElementById('grid-container');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalClose = document.getElementById('modal-close');
+        const modalImg = document.getElementById('modal-img');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+
+        // Məlumatları Ekrana Çıxarmaq
+        function displayItems(category = 'all') {
+            gridContainer.innerHTML = '';
+
+            const filteredItems = category === 'all' 
+                ? items 
+                : items.filter(item => item.category === category);
+
+            filteredItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-img">
+                        <img src="${item.image}" alt="${item.title}">
+                        <span class="card-tag">${item.tag}</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>${item.title}</h3>
+                        <p>${item.shortDesc}</p>
+                        <button class="card-btn" onclick="openModal(${item.id})">
+                            Ətraflı Oxu <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                `;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        // Filterləmə
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                displayItems(this.getAttribute('data-filter'));
+            });
+        });
+
+        // Modalı Açmaq
+        window.openModal = function(id) {
+            const item = items.find(i => i.id === id);
+            if(item) {
+                modalImg.src = item.image;
+                modalTitle.innerText = item.title;
+                modalDesc.innerText = item.fullDesc;
+                modalOverlay.classList.add('open');
+            }
+        }
+
+        // Modalı Bağlamaq
+        modalClose.addEventListener('click', () => modalOverlay.classList.remove('open'));
+        modalOverlay.addEventListener('click', (e) => {
+            if(e.target === modalOverlay) modalOverlay.classList.remove('open');
+        });
+
+        // Başlanğıcda Yüklən
+        displayItems('all');
+    </script>
+</body>
+</html>
